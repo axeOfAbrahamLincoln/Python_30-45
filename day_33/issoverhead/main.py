@@ -7,7 +7,8 @@ import smtplib
 
 # Load all notification recipients and convert them into dictionaries so
 # each person's location and sun-times can be stored and updated.
-people_dataframe = pd.read_csv("people.csv")
+EMAIL_LIST = "./people.csv"
+people_dataframe = pd.read_csv(EMAIL_LIST)
 people_to_notify = people_dataframe.to_dict(orient="records")
 
 # Gmail credentials used to send notification emails.
