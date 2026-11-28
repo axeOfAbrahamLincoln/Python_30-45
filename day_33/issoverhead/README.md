@@ -59,7 +59,7 @@ The program keeps running and checks again every 10 seconds. Stop it with `Ctrl+
 
 - [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) — city coordinates and time zones
 - [Sunrise-Sunset API](https://sunrise-sunset.org/api) — dawn and dusk times
-- [Open Notify ISS API](http://open-notify.org/Open-Notify-API/ISS-Location-Now/) — current ISS coordinates
+- [Where the ISS at?" (WTIA) REST API](https://api.wheretheiss.at/v1/satellites/25544) — current ISS coordinates
 - Python `smtplib`, `datetime`, and `zoneinfo`; [`pandas`](https://pandas.pydata.org/) and [`requests`](https://requests.readthedocs.io/)
 
 ## Notes
