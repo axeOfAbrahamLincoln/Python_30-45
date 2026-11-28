@@ -3,9 +3,13 @@ import datetime as dt
 import pandas as pd
 from zoneinfo import ZoneInfo
 import time
+import smtplib
 
 people_dataframe = pd.read_csv("people.csv")
 people_to_notify = people_dataframe.to_dict(orient="records")
+MY_EMAIL = "kormociadam@gmail.com"
+with open("password.txt") as password_file:
+    password = password_file.read().strip()
 
 
 def geocode_person(person):
@@ -54,6 +58,7 @@ for person in people_to_notify:
     geocode_person(person)
     update_sun_times(person)
 
+print(people_to_notify)
 
 while True:
     iss_lat, iss_long = get_iss_position()
@@ -64,6 +69,15 @@ while True:
             update_sun_times(person)
         print(person["name"], ":", person["latitude"], person["longitude"])
         if is_dark(person, now) and is_iss_above(person, iss_lat, iss_long):
-            print("Look up")
+            EMAIL_TEXT = f"Hi {person["name"]}!\n\nThe International Space Station is right above you, look up to the sky and check it out"
+            with smtplib.SMTP("smtp.gmail.com", 587) as connection:
+                connection.starttls()
+                connection.login(MY_EMAIL, password)
+                connection.sendmail(
+                    from_addr=MY_EMAIL,
+                    to_addrs=person["email"],
+                    msg=f"Subject:ISS is above you\n\n{EMAIL_TEXT}".encode("utf-8"),
+                )
+            print("email sent")
 
     time.sleep(10)
