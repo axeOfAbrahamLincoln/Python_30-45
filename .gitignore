@@ -20,3 +20,7 @@ env/
 
 # passwords
 **/password.txt
+
+# email list
+
+**/real_people_email_list.csv
