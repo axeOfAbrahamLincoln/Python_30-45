@@ -7,7 +7,7 @@ import smtplib
 
 # Load all notification recipients and convert them into dictionaries so
 # each person's location and sun-times can be stored and updated.
-EMAIL_LIST = "./people.csv"
+EMAIL_LIST = "./real_people_email_list.csv"
 people_dataframe = pd.read_csv(EMAIL_LIST)
 people_to_notify = people_dataframe.to_dict(orient="records")
 
@@ -49,11 +49,11 @@ def is_dark(person, timenow):
 
 def get_iss_position():
     # Request the ISS's current latitude and longitude from the public API.
-    response = requests.get(url="http://api.open-notify.org/iss-now.json")
+    response = requests.get(url="https://api.wheretheiss.at/v1/satellites/25544")
     response.raise_for_status()
     data = response.json()
-    iss_latitude = float(data["iss_position"]["latitude"])
-    iss_longitude = float(data["iss_position"]["longitude"])
+    iss_latitude = round(float(data["latitude"]), 5)
+    iss_longitude = round(float(data["longitude"]), 5)
     return iss_latitude, iss_longitude
 
 
@@ -69,12 +69,11 @@ for person in people_to_notify:
     geocode_person(person)
     update_sun_times(person)
 
-print(people_to_notify)
 
 # Continuously check the ISS position and notify eligible people.
 while True:
     iss_lat, iss_long = get_iss_position()
-    print("Iss:", iss_lat, iss_long)
+    # print("Iss:", iss_lat, iss_long) # ! checking the iss position
     for person in people_to_notify:
         # Use the person's timezone so darkness is evaluated at the correct local time.
         now = dt.datetime.now(ZoneInfo(person["timezone"]))
@@ -82,7 +81,7 @@ while True:
         # Dawn/dusk values are refreshed once after the local calendar date changes.
         if now.date() != person["dawn"].date():
             update_sun_times(person)
-        print(person["name"], ":", person["latitude"], person["longitude"])
+        # print(person["name"], ":", person["latitude"], person["longitude"]) #!checking the people's coordinates
         if is_dark(person, now) and is_iss_above(person, iss_lat, iss_long):
             EMAIL_TEXT = f"Hi {person["name"]}!\n\nThe International Space Station is right above you, look up to the sky and check it out"
             # Send the notification through Gmail using TLS and the account password.
@@ -94,7 +93,7 @@ while True:
                     to_addrs=person["email"],
                     msg=f"Subject:ISS is above you\n\n{EMAIL_TEXT}".encode("utf-8"),
                 )
-            print("email sent")
+            # print("email sent") # !check if the mail sent
 
     # Avoid making API or email requests continuously.
     time.sleep(10)
