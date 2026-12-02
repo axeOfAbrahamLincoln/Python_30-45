@@ -16,17 +16,11 @@ class QuizBrain:
     def next_question(self):
         question = self.question_list[self.question_number]
         self.question_number += 1
-        user_answer = input(f"Q.{self.question_number} {html.unescape(question.text)} (True/False): ").lower()
-        self.check_answer(user_answer, question.answer)
+        return question
 
     def check_answer(self, u_answer, correct_answer):
-        if u_answer == correct_answer.lower():
-            print("You are right")
+        if u_answer == correct_answer:
             self.score += 1
-
+            return True
         else:
-            print("Thats wrong")
-
-        print(f"Your current score is: {self.score}/{self.question_number}")
-        print(f"The correct answer was: {correct_answer}")
-        print("\n")
+            return False
