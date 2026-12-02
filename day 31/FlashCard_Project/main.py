@@ -84,9 +84,7 @@ def save():
     dictionary.remove(current_card)
 
     # Save the updated list back to the CSV file.
-    pd.DataFrame(dictionary).to_csv(
-        f"data/{LEARNING_LANGUAGE}_words_to_learn.csv", index=False
-    )
+    pd.DataFrame(dictionary).to_csv(f"data/{LEARNING_LANGUAGE}_words_to_learn.csv", index=False)
 
     # Move to the next card immediately.
     new_card()
@@ -119,9 +117,7 @@ window.config(width=900, height=700, background=BACKGROUND_COLOR, padx=50, pady=
 
 # ---------- Card area ----------
 # Create the canvas that displays the front/back of the flashcard.
-card_canvas = Canvas(
-    window, width=800, height=530, bg=BACKGROUND_COLOR, highlightthickness=0
-)
+card_canvas = Canvas(window, width=800, height=530, bg=BACKGROUND_COLOR, highlightthickness=0)
 card_front_img = PhotoImage(file="images/card_front.png")
 card_back_img = PhotoImage(file="images/card_back.png")
 card_img = card_canvas.create_image(400, 265, image=card_front_img)
